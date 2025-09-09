@@ -1,0 +1,24 @@
+# RIPE-Only Database Download Sources Configuration
+# This is an example configuration that only downloads RIPE databases
+
+sources:
+  - name: "RIPE IPv4 Database"
+    url: "https://ftp.ripe.net/ripe/dbase/split/ripe.db.inetnum.gz"
+    filename: "ripe.db.inetnum.gz"
+    description: "Réseaux IP Européens IPv4 database"
+
+  - name: "RIPE IPv6 Database"
+    url: "https://ftp.ripe.net/ripe/dbase/split/ripe.db.inet6num.gz"
+    filename: "ripe.db.inet6num.gz"
+    description: "Réseaux IP Européens IPv6 database"
+
+# Processing order - IPv4 first, then IPv6
+processing_order:
+  - "ripe.db.inetnum.gz"
+  - "ripe.db.inet6num.gz"
+
+# Custom settings for RIPE-only processing
+defaults:
+  data_directory: "ripe-data"
+  retry_attempts: 5
+  timeout_seconds: 600

@@ -1,0 +1,53 @@
+# RIR Database Download Sources Configuration
+sources:
+  - name: "AFRINIC Database"
+    url: "https://ftp.afrinic.net/pub/dbase/afrinic.db.gz"
+    filename: "afrinic.db.gz"
+    description: "African Network Information Centre database"
+
+  - name: "APNIC IPv4 Database"
+    url: "https://ftp.apnic.net/pub/apnic/whois/apnic.db.inetnum.gz"
+    filename: "apnic.db.inetnum.gz"
+    description: "Asia-Pacific Network Information Centre IPv4 database"
+
+  - name: "APNIC IPv6 Database"
+    url: "https://ftp.apnic.net/pub/apnic/whois/apnic.db.inet6num.gz"
+    filename: "apnic.db.inet6num.gz"
+    description: "Asia-Pacific Network Information Centre IPv6 database"
+
+  - name: "ARIN Database"
+    url: "https://ftp.arin.net/pub/rr/arin.db"
+    filename: "arin.db"
+    description: "American Registry for Internet Numbers database"
+
+  - name: "LACNIC Extended Database"
+    url: "https://ftp.lacnic.net/pub/stats/lacnic/delegated-lacnic-extended-latest"
+    filename: "delegated-lacnic-extended-latest"
+    description: "Latin America and Caribbean Network Information Centre extended statistics"
+
+  - name: "RIPE IPv4 Database"
+    url: "https://ftp.ripe.net/ripe/dbase/split/ripe.db.inetnum.gz"
+    filename: "ripe.db.inetnum.gz"
+    description: "Réseaux IP Européens IPv4 database"
+
+  - name: "RIPE IPv6 Database"
+    url: "https://ftp.ripe.net/ripe/dbase/split/ripe.db.inet6num.gz"
+    filename: "ripe.db.inet6num.gz"
+    description: "Réseaux IP Européens IPv6 database"
+
+# Processing order - determines the order files are processed
+# This can be useful for prioritizing certain sources
+processing_order:
+  - "ripe.db.inetnum.gz"
+  - "ripe.db.inet6num.gz"
+  - "apnic.db.inetnum.gz"
+  - "apnic.db.inet6num.gz"
+  - "afrinic.db.gz"
+  - "arin.db"
+  - "delegated-lacnic-extended-latest"
+
+# Default settings
+defaults:
+  data_directory: "data"
+  retry_attempts: 3
+  timeout_seconds: 300

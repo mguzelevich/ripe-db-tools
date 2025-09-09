@@ -1,0 +1,28 @@
+{
+  "name": "ripe-db-tools",
+  "version": "0.0.1",
+  "description": "Tools for processing RIR (Regional Internet Registry) database files",
+  "main": "create_csv.ts",
+  "scripts": {
+    "start": "bun create_csv.ts",
+    "build": "bun build create_csv.ts --outdir=dist",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ripe",
+    "whois",
+    "ip",
+    "database",
+    "csv",
+    "networking"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/bun": "^1.2.21"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}
